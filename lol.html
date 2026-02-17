@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Page</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #111;
+        overflow: hidden;
+    }
+
+    img {
+        max-width: 300px;
+        max-height: 300px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(255,255,255,0.2);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+
+<body>
+
+<img src="image.jpg" alt="Center Image">
+
+<audio id="music" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Try to force autoplay if browser blocks it
+    window.addEventListener("click", function() {
+        document.getElementById("music").play();
+    });
+</script>
+
+</body>
+</html>
